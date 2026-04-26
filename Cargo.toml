@@ -1,0 +1,61 @@
+[package]
+name = "viper-sniper"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance Solana memecoin sniper bot"
+
+[dependencies]
+# Solana Core
+solana-sdk = "2.1"
+solana-client = "2.1"
+solana-account-decoder = "2.1"
+solana-transaction-status = "2.1"
+spl-token = "7"
+spl-associated-token-account = "6"
+
+# Async Runtime
+tokio = { version = "1", features = ["full"] }
+futures-util = "0.3"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+borsh = "1.5"
+bs58 = "0.5"
+base64 = "0.22"
+
+# HTTP & WebSocket
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+url = "2.5"
+
+# Web Dashboard
+axum = { version = "0.8", features = ["ws"] }
+tower-http = { version = "0.6", features = ["fs", "cors"] }
+
+# Database
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Config & Utils
+dotenvy = "0.15"
+anyhow = "1.0"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+async-trait = "0.1"
+bincode = "1.3"
+
+# Yellowstone gRPC (optional - paid tier)
+# yellowstone-grpc-client = "2"
+# yellowstone-grpc-proto = "2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

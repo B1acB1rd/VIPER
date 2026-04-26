@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viper Sniper — Dashboard</title>
+    <meta name="description" content="Real-time monitoring dashboard for the Viper Solana sniper bot">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">🐍 <span class="logo-text">VIPER</span> <span class="logo-sub">SNIPER</span></h1>
+            </div>
+            <div class="header-right">
+                <div class="status-pill" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+                <div class="wallet-info" id="walletInfo">
+                    <span class="wallet-label">Wallet</span>
+                    <span class="wallet-balance" id="walletBalance">--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="stats-bar" id="statsBar">
+            <div class="stat-card">
+                <span class="stat-label">Total Trades</span>
+                <span class="stat-value" id="statTotalTrades">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Win Rate</span>
+                <span class="stat-value" id="statWinRate">0%</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Total PnL</span>
+                <span class="stat-value" id="statTotalPnl">0 SOL</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Open Positions</span>
+                <span class="stat-value" id="statOpenPositions">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Mode</span>
+                <span class="stat-value mode-paper" id="statMode">PAPER</span>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Live Feed -->
+            <section class="panel feed-panel">
+                <h2 class="panel-title">🔴 Live Feed</h2>
+                <div class="feed-list" id="liveFeed">
+                    <div class="feed-empty">Waiting for events...</div>
+                </div>
+            </section>
+
+            <!-- Active Positions -->
+            <section class="panel positions-panel">
+                <h2 class="panel-title">📈 Active Positions</h2>
+                <div class="positions-table-wrap">
+                    <table class="data-table" id="positionsTable">
+                        <thead>
+                            <tr>
+                                <th>Token</th>
+                                <th>Entry</th>
+                                <th>Current</th>
+                                <th>PnL</th>
+                                <th>Score</th>
+                                <th>Age</th>
+                            </tr>
+                        </thead>
+                        <tbody id="positionsBody">
+                            <tr class="empty-row"><td colspan="6">No open positions</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Trade History -->
+            <section class="panel history-panel">
+                <h2 class="panel-title">📊 Trade History</h2>
+                <div class="history-table-wrap">
+                    <table class="data-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Token</th>
+                                <th>Action</th>
+                                <th>Amount</th>
+                                <th>PnL</th>
+                                <th>Score</th>
+                                <th>TX</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <tr class="empty-row"><td colspan="7">No trades yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

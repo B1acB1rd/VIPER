@@ -1,0 +1,53 @@
+# ============================================================
+# VIPER SNIPER — Strategy Configuration
+# ============================================================
+# Tune these parameters to control risk, execution, and filters.
+# All SOL amounts are in SOL (not lamports).
+# ============================================================
+
+# --- Risk Management ---
+risk:
+  max_buy_amount_sol: 0.1          # Max SOL per trade (start small!)
+  max_concurrent_positions: 3       # Max open positions at once
+  max_portfolio_risk_pct: 10.0      # Max % of wallet balance at risk
+
+# --- Safety Filters ---
+filters:
+  min_safety_score: 70              # Minimum composite score to buy (0-100)
+  min_liquidity_sol: 5.0            # Minimum pool liquidity in SOL
+  require_mint_revoked: true        # Token must have no mint authority
+  require_freeze_revoked: true      # Token must have no freeze authority
+  require_lp_burned: true           # LP tokens must be burned/locked
+  rugcheck_timeout_ms: 500          # Max wait for RugCheck API
+
+# --- Execution ---
+execution:
+  slippage_bps: 2000                # 20% slippage tolerance (new launches are volatile)
+  priority_fee_micro_lamports: 100000  # Priority fee per compute unit
+  compute_unit_limit: 200000        # Compute budget for swap TX
+  jito_tip_lamports: 1000000        # 0.001 SOL tip for Jito bundle
+  use_jito: true                    # Use Jito bundles for MEV protection
+
+# --- Take Profit / Stop Loss ---
+exit:
+  take_profit:
+    - multiplier: 2.0
+      sell_pct: 50
+    - multiplier: 5.0
+      sell_pct: 25
+    - multiplier: 10.0
+      sell_pct: 25
+  stop_loss_pct: 50.0               # Sell if down 50%
+  trailing_stop_pct: 20.0           # 20% trailing stop after first TP
+  price_check_interval_ms: 2000     # How often to check prices
+
+# --- Data Source ---
+stream:
+  mode: "websocket"                 # "websocket" (free) or "grpc" (paid)
+  reconnect_delay_ms: 1000          # Initial reconnect delay
+  max_reconnect_delay_ms: 30000     # Max reconnect delay (exponential backoff)
+
+# --- Paper Trading ---
+paper_trading:
+  enabled: true                     # START WITH THIS ON! No real trades.
+  log_would_buy: true               # Log tokens that pass all filters
