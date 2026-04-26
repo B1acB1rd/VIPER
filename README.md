@@ -6,18 +6,18 @@ Viper Sniper is designed to be fully autonomous, executing sub-200ms cycles from
 
 ---
 
-## ✨ Features
+##  Features
 
-- **⚡ Ultra-Fast Execution:** Written purely in Rust for minimal latency.
-- **🛡️ Safety First:** Automatic checks for Mint Authority, Freeze Authority, LP Burn status, and RugCheck.xyz composite scoring before executing any trade.
-- **🎯 Smart Exits:** Configurable Take-Profit tiers, Stop-Loss percentages, and Trailing Stops.
-- **📝 Paper Trading Mode:** Test your strategies and safety weights against live mainnet data without risking any real SOL.
-- **🛡️ Jito MEV Protection:** Integrated Jito Block Engine support to protect your buy/sell transactions from front-running and sandwich attacks.
-- **📊 Live Dashboard:** Real-time web interface to monitor open positions, trade history, and bot status.
+- **Ultra-Fast Execution:** Written purely in Rust for minimal latency.
+- **Safety First:** Automatic checks for Mint Authority, Freeze Authority, LP Burn status, and RugCheck.xyz composite scoring before executing any trade.
+- **Smart Exits:** Configurable Take-Profit tiers, Stop-Loss percentages, and Trailing Stops.
+- **Paper Trading Mode:** Test your strategies and safety weights against live mainnet data without risking any real SOL.
+- **Jito MEV Protection:** Integrated Jito Block Engine support to protect your buy/sell transactions from front-running and sandwich attacks.
+- **Live Dashboard:** Real-time web interface to monitor open positions, trade history, and bot status.
 
 ---
 
-## 🛠️ Prerequisites
+## Prerequisites
 
 Before you can run Viper Sniper, you need to install the following dependencies on your machine:
 
@@ -35,7 +35,7 @@ Before you can run Viper Sniper, you need to install the following dependencies 
 
 ---
 
-## 🚀 Installation & Setup
+##  Installation & Setup
 
 1. **Clone the repository**
    ```bash
@@ -69,7 +69,7 @@ Before you can run Viper Sniper, you need to install the following dependencies 
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 Viper Sniper operates a multi-threaded asynchronous pipeline:
 1. **Streamer:** Listens to Solana WebSockets for Raydium AMM V4 `initialize2` events.
